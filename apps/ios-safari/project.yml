@@ -1,0 +1,58 @@
+name: EUConsentPassport
+options:
+  bundleIdPrefix: eu.consentpassport
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+packages:
+  EUConsentPassportApple:
+    path: .
+
+targets:
+  ConsentPassportApp:
+    type: application
+    platform: [iOS, macOS]
+    sources:
+      - path: Sources/App
+    dependencies:
+      - package: EUConsentPassportApple
+        product: PassportCore
+      - target: ConsentPassportSafariExtension
+        embed: true
+    entitlements:
+      path: Entitlements/ConsentPassportApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.consentpassport.app
+        PRODUCT_NAME: EU Consent Passport
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+  ConsentPassportSafariExtension:
+    type: app-extension
+    platform: [iOS, macOS]
+    sources:
+      - path: Sources/Extension
+      - path: Resources/WebExtension
+        buildPhase: resources
+        type: folder
+    dependencies:
+      - package: EUConsentPassportApple
+        product: PassportCore
+      - sdk: SafariServices.framework
+    entitlements:
+      path: Entitlements/ConsentPassportExtension.entitlements
+    info:
+      path: Sources/Extension/Info.plist
+      properties:
+        CFBundleDisplayName: EU Consent Passport
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.consentpassport.app.safari-extension
+        SWIFT_VERSION: "6.0"

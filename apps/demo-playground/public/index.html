@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EU Consent Passport · Playground de Prueba</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav>
+      <strong style="color: var(--accent)">EU Consent Passport · Playground</strong>
+      <div class="links">
+        <a href="/" class="active">Inicio</a>
+        <a href="/tienda.html">Sitio A · Tienda (SDK)</a>
+        <a href="/diario.html">Sitio B · Prensa (Pay-or-Okay)</a>
+        <a href="/cmp-legacy.html">Sitio C · CMP Clásico (Didomi)</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="card">
+        <div id="agent-status" style="margin-bottom: 10px"></div>
+        <h1 style="margin: 0 0 8px; font-size: 26px">
+          Prueba el estándar bilateral EU Consent Passport v1.0
+        </h1>
+        <p style="color: var(--muted); margin: 0">
+          Abre los 3 escenarios europeos reales: sin extensión verás los banners tradicionales;
+          al cargar la extensión <code style="font-size: 12.5px">apps/extension/dist</code> en Chrome/Edge,
+          el consentimiento se negocia de forma honesta y programática en milisegundos.
+        </p>
+      </section>
+
+      <section class="grid-3">
+        <article class="card">
+          <span class="pill pill-ok">Patrón 1 · SDK Nativo</span>
+          <h2 style="font-size: 17px; margin: 10px 0 6px">Sitio A: Tienda UE</h2>
+          <p style="color: var(--muted); font-size: 13px">
+            E-commerce de acceso libre con 6 terceros. Recibe analítica <em>first-party</em> limpia,
+            actualiza Google Consent Mode v2 y ahorra el modal.
+          </p>
+          <a href="/tienda.html" class="btn btn-primary">Abrir Tienda UE →</a>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-warn">Patrón 2 · Intercambio de valor</span>
+          <h2 style="font-size: 17px; margin: 10px 0 6px">Sitio B: Diario Europa</h2>
+          <p style="color: var(--muted); font-size: 13px">
+            Periódico <em>Contextual-or-Pay</em> (140 terceros). Demuestra los 4 acuerdos honestos:
+            contextual, aceptar para leer gratis, suscripción o preguntar una vez.
+          </p>
+          <a href="/diario.html" class="btn btn-primary">Abrir Diario Europa →</a>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-accent">Capa 2 · Sin SDK</span>
+          <h2 style="font-size: 17px; margin: 10px 0 6px">Sitio C: Web con Didomi</h2>
+          <p style="color: var(--muted); font-size: 13px">
+            Simula una web europea actual con CMP Didomi/TCF v2.2 sin adoptar aún el SDK.
+            La extensión invoca <code style="font-size: 12px">Didomi.setUserStatus()</code> sin clics falsos.
+          </p>
+          <a href="/cmp-legacy.html" class="btn btn-primary">Abrir Web CMP →</a>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top: 0; font-size: 17px">Integración para webs (`@eu-consent-passport/sdk`, 1.2 KB gzip)</h2>
+        <pre>&lt;script src="/sdk/passport.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  EUConsentPassportSDK.initConsentPassport({
+    siteId: "mitienda.eu",
+    policyVersion: "2026-01",
+    policyUrl: "https://mitienda.eu/cookies",
+    accessModel: "free",
+    requestedPurposes: {
+      functional: true,
+      analytics: { firstParty: true, thirdParty: false },
+      marketing: { contextual: true, personalized: true }
+    },
+    thirdPartyVendorCount: 4,
+    onConsentResolved: (res) =&gt; console.log("Recibo RGPD:", res.receipt),
+    onFallbackToBanner: () =&gt; showLegacyCookieBanner()
+  });
+&lt;/script&gt;</pre>
+      </section>
+    </main>
+
+    <script>
+      function renderStatus() {
+        const el = document.getElementById("agent-status");
+        if (window.euConsentPassport) {
+          el.innerHTML = `<span class="pill pill-ok">✓ Agente detectado: ${window.euConsentPassport.agent} (${window.euConsentPassport.spec})</span>`;
+        } else {
+          el.innerHTML = `<span class="pill pill-warn">⚠ Extensión no detectada — Verás el fallback al banner clásico en los 3 sitios</span>`;
+        }
+      }
+      renderStatus();
+      window.addEventListener("eu-consent-passport:ready", renderStatus);
+      setTimeout(renderStatus, 120);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Cookie Passport (cookiepassport.eu)</title>
+    <meta name="description" content="Privacy Policy for Cookie Passport browser extension and website. 100% local storage, zero telemetry, zero data sales." />
+    <link rel="canonical" href="https://cookiepassport.eu/privacy" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .doc-card {
+        max-width: 780px;
+        margin: 44px auto 72px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 40px 36px;
+      }
+      .doc-card h1 { font-family: var(--font-display); font-size: 30px; margin: 0 0 8px; color: var(--eu-blue); }
+      .doc-card h2 { font-family: var(--font-display); font-size: 19px; margin: 28px 0 8px; }
+      .doc-card p, .doc-card li { color: var(--ink-2); font-size: 15px; }
+      .doc-meta { font-size: 13px; color: var(--ink-muted); margin-bottom: 22px; }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand-link" href="/">
+          <span class="brand-title">Cookie Passport</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/rfc">RFC-001</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="doc-card">
+        <h1>Privacy Policy — Cookie Passport</h1>
+        <div class="doc-meta">Effective date: December 19, 2026 · Applies to cookiepassport.eu, cookiepassport.org, and the Cookie Passport browser extensions (Chrome, Edge, Firefox, Safari).</div>
+
+        <div class="buddy-box ok">
+          <strong>Plain-language summary:</strong> Cookie Passport runs 100% locally in your browser. We do not collect, transmit, track, or sell your browsing history or personal data. This website itself sets zero cookies.
+        </div>
+
+        <h2>1. Data Stored Locally on Your Device</h2>
+        <p>The Cookie Passport extension stores the following data strictly in your browser’s local storage (<code>chrome.storage.local</code> / Safari App Group storage):</p>
+        <ul>
+          <li>Your 3 European cookie consent rules (Standard, Consent-or-Pay, Trust &amp; Vendor Cap) and UI language choice.</li>
+          <li>Your personal list of trusted domains and per-site overrides.</li>
+          <li>Your local ledger of GDPR Art. 7(1) Consent Receipts so you can review and revoke consent in 1 click (GDPR Art. 7(3)).</li>
+        </ul>
+
+        <h2>2. Anti-Fingerprinting Communication with Websites</h2>
+        <p>Cookie Passport uses a <em>Pull-with-Declaration</em> design:</p>
+        <ul>
+          <li>We never broadcast your full preference profile in HTTP headers or to external servers.</li>
+          <li>Only when a visited website presents a SiteDeclaration or initializes a supported Consent Management Platform (CMP), the extension evaluates your rules locally and passes only the minimal decision scoped to that website.</li>
+          <li>When you decline personalized advertising, the extension sets the standard <code>Sec-GPC: 1</code> (Global Privacy Control) header.</li>
+        </ul>
+
+        <h2>3. Browser Permissions &amp; Single Purpose</h2>
+        <ul>
+          <li><strong>storage</strong>: Persist your 3 consent rules, trusted domains, and local GDPR receipts on-device.</li>
+          <li><strong>tabs</strong>: Read the active tab’s domain when you open the popup to show that site’s receipt and deliver instant revocation events.</li>
+          <li><strong>declarativeNetRequest</strong>: Apply the standard <code>Sec-GPC: 1</code> header when personalized ads are declined.</li>
+          <li><strong>Host permissions (&lt;all_urls&gt;)</strong>: Required solely to expose <code>window.euConsentPassport</code> at <code>document_start</code> and interact with official European CMP APIs (Didomi, OneTrust, Cookiebot, Usercentrics, Complianz, iubenda) locally without sending browsing data anywhere.</li>
+        </ul>
+
+        <h2>4. Optional Sync</h2>
+        <p>Manual cross-device export uses client-side <strong>AES-256-GCM</strong> encryption with a passphrase only you know. On Apple devices (iOS/iPadOS/macOS Safari), optional sync uses your private iCloud Key-Value Store (<code>NSUbiquitousKeyValueStore</code>), to which the developers have zero access.</p>
+
+        <h2>5. Data Sharing &amp; Analytics</h2>
+        <p>We do not sell, transfer, or share user data with any third party. The extension contains zero telemetry, zero ads, and zero remote code execution.</p>
+
+        <h2>6. Contact &amp; GDPR Rights</h2>
+        <p>You can revoke any site’s consent in 1 click inside the extension or delete all local data by removing the extension. For privacy inquiries: <code>privacy@cookiepassport.eu</code>.</p>
+      </article>
+    </main>
+  </body>
+</html>

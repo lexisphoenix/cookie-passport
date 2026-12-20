@@ -1,0 +1,12 @@
+{
+  "name": "@eu-consent-passport/auditor-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free EU Cookie Friction Auditor web tool & B2B lead-gen wedge for EU Consent Passport",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "node dist/server.js"
+  }
+}

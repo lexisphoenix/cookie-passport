@@ -1,0 +1,13 @@
+{
+  "name": "@eu-consent-passport/wp-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WordPress & WooCommerce plugin for EU Consent Passport v1.0 with Google Consent Mode v2 and WP Consent API support",
+  "devDependencies": {
+    "@eu-consent-passport/sdk": "workspace:*"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node build.mjs --check"
+  }
+}

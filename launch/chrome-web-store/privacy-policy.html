@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidad — EU Consent Passport</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        background: #f6f7f9;
+        color: #0f172a;
+        line-height: 1.65;
+      }
+      main {
+        max-width: 760px;
+        margin: 40px auto;
+        background: #ffffff;
+        border: 1px solid #dfe4ec;
+        border-radius: 14px;
+        padding: 36px 32px;
+      }
+      h1 { margin-top: 0; color: #133a7c; font-size: 26px; }
+      h2 { margin-top: 26px; font-size: 18px; color: #0f172a; }
+      p, li { color: #334155; font-size: 15px; }
+      .meta { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+      .callout {
+        background: #e6f6f4;
+        border: 1px solid #99f6e4;
+        color: #0f766e;
+        padding: 14px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Política de Privacidad — EU Consent Passport</h1>
+      <div class="meta">Última actualización: 19 de diciembre de 2026 · Versión 1.0</div>
+
+      <div class="callout">
+        Resumen claro: EU Consent Passport funciona 100% en local en tu navegador. No recopilamos,
+        almacenamos, rastreamos ni vendemos tu historial de navegación ni tus datos personales.
+      </div>
+
+      <h2>1. Datos que almacena la extensión (solo en tu dispositivo)</h2>
+      <p>
+        La extensión guarda exclusivamente en el almacenamiento local del navegador
+        (<code>chrome.storage.local</code>) los siguientes datos bajo tu control directo:
+      </p>
+      <ul>
+        <li>Tu configuración de los 3 patrones de consentimiento de cookies UE.</li>
+        <li>Tu lista personal de dominios de confianza y excepciones por dominio.</li>
+        <li>El historial local de recibos de consentimiento RGPD (Art. 7.1) generados en tus visitas, para que puedas consultarlos y revocarlos en un clic (Art. 7.3).</li>
+      </ul>
+
+      <h2>2. Comunicación con los sitios web que visitas</h2>
+      <p>
+        EU Consent Passport sigue un diseño anti-fingerprinting (<em>Pull-with-Declaration</em>):
+      </p>
+      <ul>
+        <li>Nunca enviamos tu perfil completo de preferencias a servidores de terceros ni en cabeceras HTTP detalladas.</li>
+        <li>Únicamente cuando un sitio web presenta su declaración de cookies o inicializa un gestor de consentimiento compatible (CMP), la extensión calcula en local la decisión mínima correspondiente a ese sitio y la entrega directamente a la página.</li>
+        <li>Cuando rechazas la publicidad personalizada, la extensión puede añadir la cabecera estándar <code>Sec-GPC: 1</code> (Global Privacy Control).</li>
+      </ul>
+
+      <h2>3. Permisos solicitados y su finalidad</h2>
+      <ul>
+        <li><strong>storage</strong>: guardar tus preferencias y recibos localmente en tu navegador.</li>
+        <li><strong>tabs</strong>: mostrar en el popup el recibo de la pestaña activa y notificarle si revocas el consentimiento.</li>
+        <li><strong>declarativeNetRequest</strong>: aplicar la señal estándar <code>Sec-GPC: 1</code> cuando proceda.</li>
+        <li><strong>Acceso a sitios web (&lt;all_urls&gt;)</strong>: necesario para exponer <code>window.euConsentPassport</code> e interactuar con APIs de CMPs estándar en las páginas que visitas.</li>
+      </ul>
+
+      <h2>4. Sincronización cifrada y dispositivos Apple</h2>
+      <p>
+        Si utilizas la exportación cifrada manual, el cifrado (AES-256-GCM) ocurre íntegramente en
+        tu dispositivo con la clave que tú elijas. En dispositivos Apple (Safari iOS/macOS), la
+        sincronización opcional utiliza tu cuenta privada de iCloud (<code>NSUbiquitousKeyValueStore</code>),
+        a la que los desarrolladores no tienen acceso.
+      </p>
+
+      <h2>5. Transferencia y venta de datos</h2>
+      <p>
+        No transferimos, compartimos ni vendemos ningún dato de usuario a terceros, ni utilizamos
+        servicios de analítica o telemetría dentro de la extensión.
+      </p>
+
+      <h2>6. Derechos y eliminación</h2>
+      <p>
+        Puedes revocar el consentimiento de cualquier sitio en un clic desde el icono de la
+        extensión o eliminar todos tus datos locales desinstalando la extensión o borrando sus datos
+        en los ajustes del navegador.
+      </p>
+
+      <h2>7. Contacto</h2>
+      <p>
+        Para cualquier consulta sobre privacidad o cumplimiento RGPD relacionada con EU Consent
+        Passport, puedes contactar a través del repositorio del proyecto o mediante
+        <code>privacy@eu-consent-passport.org</code>.
+      </p>
+    </main>
+  </body>
+</html>

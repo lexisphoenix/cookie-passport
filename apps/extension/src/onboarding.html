@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EU Consent Passport · Cookie-Free Control</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      .top-banner {
+        background: var(--eu-blue);
+        color: #ffffff;
+        border-bottom: 1px solid #082356;
+      }
+      .top-inner {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 28px 24px 32px;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .brand-title {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand-sub {
+        font-size: 13px;
+        color: #fce79a;
+        font-weight: 650;
+      }
+      .row-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .row-ico {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--eu-blue-tint);
+        color: var(--eu-blue);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+      .note-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--eu-gold-tint);
+        color: var(--eu-gold-ink);
+        border: 1px solid #f2da83;
+        border-radius: 10px;
+        padding: 11px 14px;
+        font-size: 13px;
+        line-height: 1.48;
+        margin-top: 14px;
+      }
+      .note-box.blue {
+        background: var(--eu-blue-tint);
+        color: var(--eu-blue);
+        border-color: #c6d7f5;
+      }
+      .note-ico {
+        flex: 0 0 16px;
+        margin-top: 2px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 32px;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        text-wrap: balance;
+      }
+      .subtitle {
+        margin: 0;
+        color: #d6e3fb;
+        max-width: 65ch;
+        font-size: 15px;
+      }
+      .shell {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 28px 24px 104px;
+      }
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .preset-btn {
+        text-align: left;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        cursor: pointer;
+        transition: border-color 0.14s ease-out, background 0.14s ease-out;
+      }
+      .preset-btn:hover {
+        border-color: #89a5d6;
+      }
+      .preset-btn.active {
+        border-color: var(--eu-blue);
+        background: var(--eu-blue-tint);
+      }
+      .preset-title {
+        font-weight: 750;
+        font-size: 14.5px;
+        color: var(--ink);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .preset-desc {
+        font-size: 12.5px;
+        color: var(--ink-secondary);
+        line-height: 1.45;
+      }
+      .patterns {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .pattern-section {
+        padding: 22px 24px;
+      }
+      .pattern-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 14px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .pattern-head h2 {
+        margin: 0 0 4px;
+        font-size: 18px;
+        letter-spacing: -0.015em;
+      }
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 250px;
+        gap: 18px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #edf1f7;
+      }
+      .field-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .field-label {
+        font-weight: 650;
+        font-size: 13.5px;
+      }
+      .field-help {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+      select,
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 9px 11px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 13px;
+        font-family: var(--font);
+      }
+      .radio-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0 8px;
+      }
+      .radio-card {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 13px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        background: var(--surface);
+      }
+      .radio-card.selected {
+        border-color: var(--eu-blue);
+        background: var(--eu-blue-tint);
+      }
+      .radio-card input {
+        margin-top: 3px;
+        accent-color: var(--eu-blue);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        background: var(--eu-blue-tint);
+        color: var(--eu-blue);
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .chip button {
+        background: none;
+        border: none;
+        color: var(--eu-blue);
+        cursor: pointer;
+        font-weight: 700;
+        padding: 0 2px;
+      }
+      .add-domain {
+        display: flex;
+        gap: 8px;
+      }
+      .save-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 14px 24px;
+      }
+      .save-inner {
+        max-width: 860px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      @media (max-width: 720px) {
+        .presets,
+        .radio-grid,
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-banner">
+      <div class="top-inner">
+        <div class="top-bar">
+          <div class="brand-lockup">
+            <div id="ob-seal"></div>
+            <div>
+              <div class="brand-title" id="ob-brand-title">EU Consent Passport</div>
+              <div class="brand-sub" id="ob-brand-tag">Cookie-Free Control</div>
+            </div>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="es" type="button">ES</button>
+            <button class="lang-btn" data-lang="fr" type="button">FR</button>
+            <button class="lang-btn" data-lang="de" type="button">DE</button>
+            <button class="lang-btn" data-lang="it" type="button">IT</button>
+            <button class="lang-btn" data-lang="pt" type="button">PT</button>
+          </div>
+        </div>
+        <h1 id="ob-title">Browse Cookie-Free on your own terms</h1>
+        <p class="subtitle" id="ob-subtitle"></p>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="presets" id="presets">
+        <button class="preset-btn" data-preset="balanced" type="button">
+          <div class="preset-title">
+            <span id="preset-balanced-name"></span>
+            <span class="pill pill-ok" id="preset-balanced-badge"></span>
+          </div>
+          <div class="preset-desc" id="preset-balanced-desc"></div>
+        </button>
+        <button class="preset-btn" data-preset="strict_privacy" type="button">
+          <div class="preset-title" id="preset-strict-name"></div>
+          <div class="preset-desc" id="preset-strict-desc"></div>
+        </button>
+        <button class="preset-btn" data-preset="open_access" type="button">
+          <div class="preset-title" id="preset-open-name"></div>
+          <div class="preset-desc" id="preset-open-desc"></div>
+        </button>
+      </section>
+
+      <div class="patterns">
+        <!-- PATTERN 1 -->
+        <section class="surface pattern-section">
+          <div class="pattern-head">
+            <div>
+              <h2 id="p1-title"></h2>
+              <div class="field-help" id="p1-desc"></div>
+            </div>
+            <span class="pill pill-blue">TCF v2.2 · Consent Mode v2</span>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="sliders"></span>
+              <div>
+                <div class="field-label" id="p1-func-lbl"></div>
+                <div class="field-help" id="p1-func-help"></div>
+              </div>
+            </div>
+            <select id="p1-functional"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="chart"></span>
+              <div>
+                <div class="field-label" id="p1-ana-lbl"></div>
+                <div class="field-help" id="p1-ana-help"></div>
+              </div>
+            </div>
+            <select id="p1-analytics"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="ads"></span>
+              <div>
+                <div class="field-label" id="p1-mkt-lbl"></div>
+                <div class="field-help" id="p1-mkt-help"></div>
+              </div>
+            </div>
+            <select id="p1-marketing"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="scale"></span>
+              <div>
+                <div class="field-label" id="p1-li-lbl"></div>
+                <div class="field-help" id="p1-li-help"></div>
+              </div>
+            </div>
+            <select id="p1-li"></select>
+          </div>
+          <div class="note-box blue" id="p1-buddy"></div>
+        </section>
+
+        <!-- PATTERN 2 -->
+        <section class="surface pattern-section">
+          <div class="pattern-head">
+            <div class="row-info">
+              <span class="row-ico" data-ico="news"></span>
+              <div>
+                <h2 id="p2-title"></h2>
+                <div class="field-help" id="p2-desc"></div>
+              </div>
+            </div>
+            <span class="pill pill-gold">Consent-or-Pay</span>
+          </div>
+
+          <div class="radio-grid" id="p2-policy-group">
+            <label class="radio-card" data-policy="contextual_for_free_access">
+              <input type="radio" name="p2-policy" value="contextual_for_free_access" />
+              <div>
+                <div class="field-label" id="p2-ctx-t"></div>
+                <div class="field-help" id="p2-ctx-d"></div>
+              </div>
+            </label>
+            <label class="radio-card" data-policy="accept_for_free_access">
+              <input type="radio" name="p2-policy" value="accept_for_free_access" />
+              <div>
+                <div class="field-label" id="p2-acc-t"></div>
+                <div class="field-help" id="p2-acc-d"></div>
+              </div>
+            </label>
+            <label class="radio-card" data-policy="reject_and_show_alternatives">
+              <input type="radio" name="p2-policy" value="reject_and_show_alternatives" />
+              <div>
+                <div class="field-label" id="p2-rej-t"></div>
+                <div class="field-help" id="p2-rej-d"></div>
+              </div>
+            </label>
+            <label class="radio-card" data-policy="ask_once">
+              <input type="radio" name="p2-policy" value="ask_once" />
+              <div>
+                <div class="field-label" id="p2-ask-t"></div>
+                <div class="field-help" id="p2-ask-d"></div>
+              </div>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="clock"></span>
+              <div>
+                <div class="field-label" id="p2-ttl-lbl"></div>
+                <div class="field-help" id="p2-ttl-help"></div>
+              </div>
+            </div>
+            <select id="p2-ttl"></select>
+          </div>
+          <div class="note-box" id="p2-buddy"></div>
+        </section>
+
+        <!-- PATTERN 3 -->
+        <section class="surface pattern-section">
+          <div class="pattern-head">
+            <div class="row-info">
+              <span class="row-ico" data-ico="users"></span>
+              <div>
+                <h2 id="p3-title"></h2>
+                <div class="field-help" id="p3-desc"></div>
+              </div>
+            </div>
+            <span class="pill pill-muted">Vendor Cap</span>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="users"></span>
+              <div>
+                <div class="field-label" id="p3-cap-lbl"></div>
+                <div class="field-help" id="p3-cap-help"></div>
+              </div>
+            </div>
+            <select id="p3-cap"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="shield"></span>
+              <div>
+                <div class="field-label" id="p3-exc-lbl"></div>
+                <div class="field-help" id="p3-exc-help"></div>
+              </div>
+            </div>
+            <select id="p3-exceed"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="row-info">
+              <span class="row-ico" data-ico="star"></span>
+              <div>
+                <div class="field-label" id="p3-trust-lbl"></div>
+                <div class="field-help" id="p3-trust-help"></div>
+              </div>
+            </div>
+            <div class="add-domain">
+              <input id="p3-domain-input" type="text" />
+              <button id="p3-add-domain" class="btn btn-sm" type="button"></button>
+            </div>
+          </div>
+          <div class="chips" id="p3-trusted-list"></div>
+          <div class="note-box blue" id="p3-buddy"></div>
+        </section>
+
+        <!-- E2E SYNC -->
+        <section class="surface pattern-section">
+          <div class="pattern-head">
+            <div class="row-info">
+              <span class="row-ico" data-ico="key"></span>
+              <div>
+                <h2 id="sync-title"></h2>
+                <div class="field-help" id="sync-desc"></div>
+              </div>
+            </div>
+            <span class="pill pill-blue">AES-256-GCM</span>
+          </div>
+          <div class="field-row">
+            <div>
+              <div class="field-label" id="sync-pass-lbl"></div>
+              <div class="field-help" id="sync-pass-help"></div>
+            </div>
+            <input id="sync-passphrase" type="password" />
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px">
+            <button id="sync-export" class="btn btn-sm" type="button"></button>
+            <label class="btn btn-sm" style="cursor: pointer">
+              <span id="sync-import-lbl"></span>
+              <input id="sync-import-file" type="file" accept=".json,application/json" style="display: none" />
+            </label>
+            <span id="sync-msg" class="field-help" style="align-self: center"></span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="save-bar">
+      <div class="save-inner">
+        <div id="save-status" class="muted"></div>
+        <button id="save-btn" class="btn btn-primary" type="button"></button>
+      </div>
+    </div>
+
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>

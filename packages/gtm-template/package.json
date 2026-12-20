@@ -1,0 +1,10 @@
+{
+  "name": "@eu-consent-passport/gtm-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Google Tag Manager Community Template for EU Consent Passport v1.0 with Google Consent Mode v2",
+  "scripts": {
+    "build": "node validate-template.mjs",
+    "typecheck": "node validate-template.mjs"
+  }
+}

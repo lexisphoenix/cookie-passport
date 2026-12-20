@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EU Consent Passport — Navega Cookie-Free"
+  },
+  "extShortName": {
+    "message": "Consent Passport"
+  },
+  "extDescription": {
+    "message": "Configura tus reglas de cookies UE una vez (3 patrones) y navega sin banners vía estándar abierto y APIs CMP, sin clics falsos."
+  }
+}

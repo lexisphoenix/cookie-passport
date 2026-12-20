@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Passport — Browse Cookie-Free in Europe (Zero Fake Clicks)</title>
+    <meta
+      name="description"
+      content="Set your 3 European cookie rules once and browse without popups. Honest GDPR consent via open standards and official CMP APIs, plus a 1.2 KB SDK for websites."
+    />
+    <link rel="canonical" href="https://cookiepassport.eu/" />
+    <meta property="og:title" content="Cookie Passport — Browse Cookie-Free in Europe" />
+    <meta
+      property="og:description"
+      content="Configure your 3 EU cookie rules once. Plain-language Cookie Buddy guidance, 1-click GDPR Art. 7.3 revocation, and a 1.2 KB open SDK for European websites."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cookiepassport.eu/" />
+    <meta property="og:image" content="https://cookiepassport.eu/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand-link" href="/">
+          <svg viewBox="0 0 64 64" width="42" height="42" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#08245B" stroke="#F4C430" stroke-width="2" />
+            <circle cx="32" cy="8.5" r="2.2" fill="#F4C430" />
+            <circle cx="48.6" cy="15.4" r="2.2" fill="#F4C430" />
+            <circle cx="55.5" cy="32" r="2.2" fill="#F4C430" />
+            <circle cx="48.6" cy="48.6" r="2.2" fill="#F4C430" />
+            <circle cx="32" cy="55.5" r="2.2" fill="#F4C430" />
+            <circle cx="15.4" cy="48.6" r="2.2" fill="#F4C430" />
+            <circle cx="8.5" cy="32" r="2.2" fill="#F4C430" />
+            <circle cx="15.4" cy="15.4" r="2.2" fill="#F4C430" />
+            <path d="M32 17a15 15 0 1 0 14.5 18.8 5.2 5.2 0 0 1-5.7-5.7 5.2 5.2 0 0 1-5-6.7A5.2 5.2 0 0 1 32 17Z" fill="#FFFFFF" />
+            <circle cx="26.2" cy="28.8" r="2" fill="#0B3278" />
+            <circle cx="31.5" cy="37.4" r="2" fill="#0B3278" />
+            <circle cx="24.2" cy="36.6" r="1.7" fill="#0B3278" />
+            <circle cx="37.6" cy="35.8" r="1.8" fill="#0B3278" />
+            <line x1="18.5" y1="45.5" x2="45.5" y2="18.5" stroke="#F4C430" stroke-width="4.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <span class="brand-title">Cookie Passport</span>
+            <span class="brand-sub" data-i18n="navSub">EU Cookie-Free Standard</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Main">
+          <a href="#patterns" data-i18n="navUsers">For Users</a>
+          <a href="#websites" data-i18n="navWebsites">For Websites</a>
+          <a href="#auditor" data-i18n="navAuditor">Friction Auditor</a>
+          <a href="/rfc">RFC-001</a>
+          <a href="/privacy" data-i18n="navPrivacy">Privacy</a>
+          <a href="https://github.com/lexisphoenix/cookie-passport" target="_blank" rel="noopener">GitHub</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" class="active">EN</button>
+            <button type="button" data-lang="es">ES</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 data-i18n="heroTitle">Browse Cookie-Free. Set your 3 EU rules once.</h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              Stop clicking deceptive cookie popups every day. Cookie Passport hands European websites an honest, auditable GDPR decision via official APIs and open standards. Zero fake clicks, plain-language guidance, and 1-click revocation.
+            </p>
+            <div class="hero-cta">
+              <a href="#platforms" class="btn btn-gold" data-i18n="ctaInstall">Get the Extension (Free)</a>
+              <a href="#auditor" class="btn btn-ghost-dark" data-i18n="ctaAudit">Audit Your Website</a>
+            </div>
+            <div class="zero-strip">
+              <span data-i18n="stripZero">0 cookies set by this website</span>
+              <span>·</span>
+              <span data-i18n="stripLangs">6 EU languages (EN, ES, FR, DE, IT, PT)</span>
+              <span>·</span>
+              <span>MIT / GPL Open Standard</span>
+            </div>
+          </div>
+
+          <!-- LIVE INTERACTIVE COOKIE BUDDY SIMULATOR -->
+          <div class="demo-shell" aria-label="Interactive Cookie Passport preview">
+            <div class="demo-tabs">
+              <button class="demo-tab active" type="button" data-demo="media">elmundo.es · 1,133</button>
+              <button class="demo-tab" type="button" data-demo="shop">euroshop.eu · SDK</button>
+              <button class="demo-tab" type="button" data-demo="press">diario.es · Paywall</button>
+            </div>
+            <div class="demo-body" id="demo-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOR USERS: 3 PATTERNS -->
+      <section id="patterns" class="band">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 data-i18n="pTitle">Three clear European rules. Zero legalese.</h2>
+            <p data-i18n="pLead">
+              Instead of endless toggles on every site, configure how you want to handle Europe’s 3 real consent scenarios once, with a friendly Cookie Buddy explaining what each choice actually means.
+            </p>
+          </div>
+
+          <div class="rule-list">
+            <article class="rule-row">
+              <div>
+                <h3>
+                  <span class="rule-ico">
+                    <svg viewBox="0 0 16 16" width="18" height="18" fill="none"><path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <span data-i18n="r1Title">Standard EU websites (free access)</span>
+                </h3>
+                <p data-i18n="r1Desc">E-commerce, SaaS, blogs and public portals. Allow clean 1st-party analytics to help sites improve while blocking cross-site ad profiling and auto-objecting to legitimate interest (GDPR Art. 21.5).</p>
+              </div>
+              <div class="buddy-box ok" style="margin: 0">
+                <span data-i18n="r1Buddy">Cookie Buddy: “Sweet spot: sites see which pages work without selling your profile to ad networks.”</span>
+              </div>
+            </article>
+
+            <article class="rule-row">
+              <div>
+                <h3>
+                  <span class="rule-ico">
+                    <svg viewBox="0 0 16 16" width="18" height="18" fill="none"><rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 6h6M5 8.8h3.5M5 11h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span data-i18n="r2Title">Consent-or-Pay press &amp; digital media</span>
+                </h3>
+                <p data-i18n="r2Desc">Honest bilateral agreement aligned with EDPB Opinion 08/2024: choose contextual-only ads (EU third way), accept ads with a fixed 60-day TTL to read free, view paid subscriptions cleanly, or ask once per domain.</p>
+              </div>
+              <div class="buddy-box warn" style="margin: 0">
+                <span data-i18n="r2Buddy">Cookie Buddy: “Pick contextual ads or honest time-limited access, and revoke in 1 click anytime.”</span>
+              </div>
+            </article>
+
+            <article class="rule-row">
+              <div>
+                <h3>
+                  <span class="rule-ico">
+                    <svg viewBox="0 0 16 16" width="18" height="18" fill="none"><path d="M8 1.8 13.2 3.8v4c0 3.2-2.2 5.4-5.2 6.4C5 13.2 2.8 11 2.8 7.8v-4L8 1.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span data-i18n="r3Title">Trust boundaries &amp; third-party vendor cap</span>
+                </h3>
+                <p data-i18n="r3Desc">Separate clean sites using 4 tools from portals bundling 1,000+ AdTech vendors. When a site crosses your vendor cap, Cookie Passport steps in automatically and shows you the exact vendor count.</p>
+              </div>
+              <div class="buddy-box info" style="margin: 0">
+                <span data-i18n="r3Buddy">Cookie Buddy: “Heads up: this site tried to share data with 1,133 companies. Blocked automatically.”</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOR WEBSITES & PUBLISHERS (B2B WIN-WIN) -->
+      <section id="websites" class="band band-white">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 data-i18n="bTitle">Built for European websites, not against them.</h2>
+            <p data-i18n="bLead">
+              Cookie blockers destroy clean analytics. Cookie Passport gives websites legal 1st-party metrics, zero modal layout shift, and auditable GDPR Art. 7.1 receipts in under 5 ms.
+            </p>
+          </div>
+
+          <div class="b2b-grid">
+            <ul class="benefit-list">
+              <li>
+                <span class="rule-ico">
+                  <svg viewBox="0 0 16 16" width="17" height="17" fill="none"><path d="M3.2 8.4 6.5 11.7 12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="b1T">Recover +15–25% legal 1st-party analytics</strong>
+                  <span data-i18n="b1D">Users who normally hit “Reject All” out of banner fatigue automatically grant 1st-party analytics via their Balanced Passport.</span>
+                </div>
+              </li>
+              <li>
+                <span class="rule-ico">
+                  <svg viewBox="0 0 16 16" width="17" height="17" fill="none"><path d="M3.2 8.4 6.5 11.7 12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="b2T">1.2 KB gzipped for faster Core Web Vitals</strong>
+                  <span data-i18n="b2D">Skip loading 250 KB CMP modals for Passport visitors. Zero CLS, faster mobile LCP, lower landing-page bounce rate.</span>
+                </div>
+              </li>
+              <li>
+                <span class="rule-ico">
+                  <svg viewBox="0 0 16 16" width="17" height="17" fill="none"><path d="M3.2 8.4 6.5 11.7 12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="b3T">Drop-in Google Consent Mode v2, WordPress &amp; GTM</strong>
+                  <span data-i18n="b3D">Keep your existing CMP as a clean fallback for non-Passport traffic, or use our 8 KB WordPress plugin with built-in Consent Mode v2 and WP Consent API.</span>
+                </div>
+              </li>
+              <li>
+                <span class="rule-ico">
+                  <svg viewBox="0 0 16 16" width="17" height="17" fill="none"><path d="M3.2 8.4 6.5 11.7 12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="b4T">Auditable GDPR Art. 7.1 receipts + ADPC alignment</strong>
+                  <span data-i18n="b4D">Every negotiation returns a structured receipt (policyVersion, timestamp, siteId, vendorCount) ready for EU regulatory compliance.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="code-panel">
+              <div class="code-tabs">
+                <button class="code-tab active" type="button" data-code="sdk">SDK (1.2 KB)</button>
+                <button class="code-tab" type="button" data-code="gtm">Google Tag Manager</button>
+                <button class="code-tab" type="button" data-code="wp">WordPress (8 KB)</button>
+              </div>
+              <pre id="code-block" class="mono"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE COOKIE FRICTION AUDITOR -->
+      <section id="auditor" class="band">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 data-i18n="aTitle">Free EU Cookie Friction Auditor</h2>
+            <p data-i18n="aLead">
+              Check how much JavaScript weight your current cookie banner adds on mobile and get an exact zero-cost integration plan for your stack.
+            </p>
+          </div>
+
+          <div class="auditor-box">
+            <form id="audit-form" class="audit-form">
+              <input id="audit-url" type="text" placeholder="https://yourwebsite.eu" aria-label="Website URL" />
+              <button class="btn btn-blue" type="submit" data-i18n="aBtn">Audit Website</button>
+            </form>
+            <div class="audit-samples">
+              <span style="font-size: 13px; color: var(--ink-muted)" data-i18n="aTry">Or test an example:</span>
+              <button class="btn btn-sm" type="button" data-sample="wp_ecommerce">WordPress + Cookiebot</button>
+              <button class="btn btn-sm" type="button" data-sample="eu_publisher">EU Newspaper + Didomi</button>
+              <button class="btn btn-sm" type="button" data-sample="passport_ready">Cookie Passport Ready</button>
+            </div>
+            <div id="audit-err" style="color: var(--danger); font-size: 13.5px; margin-top: 10px"></div>
+
+            <div id="audit-results" class="audit-results hidden">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+                <strong id="aud-site" style="font-size: 20px; font-family: var(--font-display)"></strong>
+                <span id="aud-rec" class="pill pill-blue"></span>
+              </div>
+              <div class="kpi-row tabular">
+                <div class="kpi-box"><span data-i18n="kGrade">Friction Grade</span><strong id="aud-grade"></strong></div>
+                <div class="kpi-box"><span data-i18n="kWeight">Est. CMP Weight</span><strong id="aud-weight"></strong></div>
+                <div class="kpi-box"><span data-i18n="kRecov">Analytics Recovery</span><strong id="aud-recov"></strong></div>
+                <div class="kpi-box"><span data-i18n="kCmp">Detected CMP</span><strong id="aud-cmp" style="font-size: 15px"></strong></div>
+              </div>
+              <div class="code-panel">
+                <pre id="aud-snippet" class="mono"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLATFORMS -->
+      <section id="platforms" class="band band-white">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 data-i18n="plTitle">Available across Desktop, iOS &amp; Android</h2>
+            <p data-i18n="plLead">
+              100% open source and free for users. Sync your 3 rules via iCloud on Apple devices or zero-server AES-256-GCM encryption across every browser.
+            </p>
+          </div>
+
+          <div class="platform-grid">
+            <div class="plat-item">
+              <strong>Chrome, Edge &amp; Brave</strong>
+              <p data-i18n="plChrome">Manifest V3 extension with official CMP API bridge and Sec-GPC support.</p>
+            </div>
+            <div class="plat-item">
+              <strong>Safari (iOS, iPadOS &amp; macOS)</strong>
+              <p data-i18n="plSafari">Native SwiftUI companion app + Safari Web Extension with iCloud sync.</p>
+            </div>
+            <div class="plat-item">
+              <strong>Firefox &amp; Edge Android</strong>
+              <p data-i18n="plAndroid">Full mobile MV3 extension packages (.xpi &amp; .zip) with E2E encrypted sync.</p>
+            </div>
+            <div class="plat-item">
+              <strong>Open Standard (RFC-001)</strong>
+              <p data-i18n="plRfc">Published at cookiepassport.org/rfc. Pull-with-Declaration, TCF v2.2 &amp; ADPC aligned.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot-inner">
+        <div>
+          <strong style="color: #ffffff">Cookie Passport</strong> · cookiepassport.eu &amp; cookiepassport.org
+          <div style="font-size: 12.5px; margin-top: 4px" data-i18n="footZero">
+            This website sets zero cookies and loads zero third-party trackers.
+          </div>
+        </div>
+        <div class="foot-links">
+          <a href="/privacy" data-i18n="navPrivacy">Privacy Policy</a>
+          <a href="/rfc">RFC-001 Standard</a>
+          <a href="https://github.com/lexisphoenix/cookie-passport" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="#auditor" data-i18n="navAuditor">Friction Auditor</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

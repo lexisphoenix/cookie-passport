@@ -1,0 +1,11 @@
+{
+  "name": "@eu-consent-passport/demo-playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "echo 'Demo playground requires no build step'",
+    "typecheck": "echo 'Demo playground uses plain ESM'"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@eu-consent-passport/android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android WebExtension MV3 builds for Firefox for Android (.xpi) and Microsoft Edge for Android (.zip)",
+  "devDependencies": {
+    "@eu-consent-passport/extension": "workspace:*"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node build.mjs --check"
+  }
+}

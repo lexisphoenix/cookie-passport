@@ -1,0 +1,14 @@
+{
+  "name": "@eu-consent-passport/ios-safari",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native iOS, iPadOS & macOS Safari Web Extension + SwiftUI 3-Pattern Companion App with iCloud Sync",
+  "devDependencies": {
+    "@eu-consent-passport/extension": "workspace:*"
+  },
+  "scripts": {
+    "build": "node scripts/sync-web-resources.mjs",
+    "test:swift": "swift test",
+    "typecheck": "swiftc -parse -swift-version 6 Sources/PassportCore/*.swift Sources/Extension/*.swift Sources/App/*.swift Tests/PassportCoreTests/*.swift"
+  }
+}

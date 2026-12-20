@@ -1,0 +1,10 @@
+node_modules/
+**/dist/
+**/dist-safari/
+apps/ios-safari/Resources/WebExtension/
+apps/ios-safari/.build/
+apps/ios-safari/EUConsentPassport.xcodeproj/
+**/.cloudflare/
+apps/web/generated-assets.mjs
+.DS_Store
+*.log

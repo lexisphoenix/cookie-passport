@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitio B · Diario Europa (Contextual-or-Pay)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav>
+      <strong style="color: var(--accent)">DiarioEuropa.es (Intercambio de Valor)</strong>
+      <div class="links">
+        <a href="/">← Playground</a>
+        <a href="/tienda.html">Sitio A · Tienda</a>
+        <a href="/diario.html" class="active">Sitio B · Prensa</a>
+        <a href="/cmp-legacy.html">Sitio C · CMP Clásico</a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="grid-2">
+        <article class="card">
+          <span class="pill pill-warn">Patrón 2 · Contextual-or-Pay · 140 terceros</span>
+          <h1 style="margin: 10px 0 8px; font-size: 24px">
+            Bruselas impulsa la transparencia en el intercambio de valor de la prensa digital
+          </h1>
+          <div id="access-box" style="margin: 14px 0"></div>
+          <div id="article-body">
+            <p>
+              El modelo de financiación de los medios europeos combina suscripciones directas y
+              publicidad. Con el estándar <strong>EU Consent Passport</strong>, el lector y el medio
+              acuerdan explícitamente las condiciones sin muros invasivos repetidos cada día.
+            </p>
+            <p style="color: var(--muted)">
+              Cambia tu <strong>Patrón 2</strong> en las opciones de la extensión (Contextual,
+              Aceptar para leer gratis, Rechazar y ver suscripción, o Preguntarme una vez) y recarga
+              esta página para comprobar cómo responde el medio de forma honesta.
+            </p>
+          </div>
+          <div id="subscription-wall" class="card hidden" style="background: var(--accent-soft); border-color: #bfd0ee">
+            <h3 style="margin-top: 0; color: var(--accent)">Acceso sin publicidad · Suscripción directa</h3>
+            <p style="font-size: 13.5px">
+              Tu Pasaporte indica que prefieres no aceptar cookies publicitarias. Puedes leer
+              Diario Europa sin ningún rastreo ni anuncios por <strong>2,99 €/mes</strong>.
+            </p>
+            <button class="btn btn-primary" type="button">Suscribirme sin anuncios</button>
+          </div>
+        </article>
+
+        <aside class="card">
+          <h2 style="margin-top: 0; font-size: 16px">Acuerdo bilateral alcanzado</h2>
+          <div id="status-pill" style="margin-bottom: 10px"></div>
+          <pre id="decision-log">Negociando…</pre>
+        </aside>
+      </div>
+    </main>
+
+    <div id="legacy-banner" class="legacy-banner hidden">
+      <div>
+        <strong>Aceptar cookies o suscribirse (Fallback sin Pasaporte)</strong>
+        <div style="font-size: 12.5px; opacity: 0.85">
+          Elige aceptar publicidad (140 socios) para leer gratis o suscríbete por 2,99 €/mes.
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button class="btn" id="legacy-sub" type="button">Suscribirme</button>
+        <button class="btn btn-primary" id="legacy-accept" type="button">Aceptar y leer gratis</button>
+      </div>
+    </div>
+
+    <script src="/sdk/passport.js"></script>
+    <script>
+      const banner = document.getElementById("legacy-banner");
+      const accessBox = document.getElementById("access-box");
+      const articleBody = document.getElementById("article-body");
+      const subWall = document.getElementById("subscription-wall");
+
+      document.getElementById("legacy-accept").onclick = () => banner.classList.add("hidden");
+      document.getElementById("legacy-sub").onclick = () => {
+        banner.classList.add("hidden");
+        articleBody.classList.add("hidden");
+        subWall.classList.remove("hidden");
+      };
+
+      EUConsentPassportSDK.initConsentPassport({
+        siteId: "diario-europa.demo",
+        policyVersion: "2026-02",
+        policyUrl: window.location.origin + "/diario.html#privacidad",
+        accessModel: "contextual-or-pay",
+        requestedPurposes: {
+          functional: true,
+          analytics: { firstParty: true, thirdParty: true },
+          marketing: { contextual: true, personalized: true },
+          legitimateInterestClaimed: true
+        },
+        thirdPartyVendorCount: 140,
+        onConsentResolved: (res) => {
+          banner.classList.add("hidden");
+          const m = res.decision.marketing;
+          document.getElementById("decision-log").textContent = JSON.stringify(
+            { decision: res.decision, receipt: res.receipt },
+            null,
+            2
+          );
+
+          if (m === "contextual_only") {
+            document.getElementById("status-pill").innerHTML =
+              '<span class="pill pill-ok">✓ Tercera vía CEPD: Publicidad contextual sin perfilado</span>';
+            accessBox.innerHTML =
+              '<div style="padding:10px 12px;border:1px dashed #94a3b8;border-radius:8px;font-size:12.5px;color:#475569">Espacio patrocinado contextual (basado solo en el tema de tecnología UE, sin cookies de perfilado).</div>';
+          } else if (m === "personalized") {
+            document.getElementById("status-pill").innerHTML =
+              '<span class="pill pill-ok">✓ Acceso gratuito con publicidad acordada (plazo acotado)</span>';
+            accessBox.innerHTML =
+              '<div style="padding:10px 12px;background:#fef3c7;border-radius:8px;font-size:12.5px;color:#92400e">Publicidad habilitada honestamente para sostener el acceso gratuito.</div>';
+          } else {
+            document.getElementById("status-pill").innerHTML =
+              '<span class="pill pill-accent">Publicidad rechazada · Mostrando alternativa de suscripción</span>';
+            articleBody.classList.add("hidden");
+            subWall.classList.remove("hidden");
+          }
+        },
+        onFallbackToBanner: (reason) => {
+          banner.classList.remove("hidden");
+          document.getElementById("status-pill").innerHTML =
+            `<span class="pill pill-warn">Fallback a muro clásico (${reason})</span>`;
+          document.getElementById("decision-log").textContent = "Sin Pasaporte activo";
+        }
+      });
+    </script>
+  </body>
+</html>

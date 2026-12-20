@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitio C · Web con CMP Clásico (Didomi sin SDK)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav>
+      <strong style="color: var(--accent)">PortalClasico.eu (Simulador CMP Didomi)</strong>
+      <div class="links">
+        <a href="/">← Playground</a>
+        <a href="/tienda.html">Sitio A · Tienda</a>
+        <a href="/diario.html">Sitio B · Prensa</a>
+        <a href="/cmp-legacy.html" class="active">Sitio C · CMP Clásico</a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="grid-2">
+        <section class="card">
+          <span class="pill pill-accent">Capa 2 · Puente Programático CMP (sin SDK)</span>
+          <h1 style="margin: 10px 0 8px; font-size: 24px">
+            Web tradicional con CMP Didomi / IAB TCF v2.2
+          </h1>
+          <p style="color: var(--muted)">
+            Esta página <strong>NO importa</strong> nuestro SDK. Simula una web europea real con
+            <code style="font-size: 12px">window.Didomi</code> y <code style="font-size: 12px">window.didomiOnReady</code>.
+            Al detectar el CMP, la extensión invoca <code style="font-size: 12px">Didomi.setUserStatus()</code>
+            directamente sin simular ningún clic en botones del DOM.
+          </p>
+        </section>
+
+        <aside class="card">
+          <h2 style="margin-top: 0; font-size: 16px">Estado interno del CMP Didomi</h2>
+          <div id="cmp-status" style="margin-bottom: 10px">
+            <span class="pill pill-warn">Modal Didomi visible (esperando decisión)</span>
+          </div>
+          <pre id="cmp-log">Ninguna llamada programática recibida aún…</pre>
+        </aside>
+      </div>
+    </main>
+
+    <div id="didomi-modal" class="legacy-banner">
+      <div>
+        <strong>Didomi CMP · Valoramos tu privacidad (12 socios TCF v2.2)</strong>
+        <div style="font-size: 12.5px; opacity: 0.85">
+          Este modal desaparece automáticamente si la extensión invoca la API oficial de Didomi.
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button class="btn" id="didomi-reject" type="button">Rechazar</button>
+        <button class="btn btn-primary" id="didomi-accept" type="button">Aceptar todo</button>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById("didomi-modal");
+      const cmpStatus = document.getElementById("cmp-status");
+      const cmpLog = document.getElementById("cmp-log");
+
+      function logApiCall(method, payload) {
+        cmpStatus.innerHTML =
+          `<span class="pill pill-ok">✓ Resuelto vía API oficial: Didomi.${method}() (0 clics DOM)</span>`;
+        cmpLog.textContent = JSON.stringify({ method, payload }, null, 2);
+      }
+
+      window.didomiConfig = {
+        app: { privacyPolicyURL: window.location.origin + "/cmp-legacy.html#privacy" },
+        notice: { type: "standard" }
+      };
+
+      window.Didomi = {
+        getRequiredVendorIds: () =>
+          Array.from({ length: 12 }, (_, i) => `vendor_${i + 1}`),
+        setUserStatus: (status) => {
+          logApiCall("setUserStatus", status);
+        },
+        setUserAgreeToAll: () => {
+          logApiCall("setUserAgreeToAll", { all: true });
+          modal.classList.add("hidden");
+        },
+        setUserDisagreeToAll: () => {
+          logApiCall("setUserDisagreeToAll", { all: false });
+          modal.classList.add("hidden");
+        },
+        notice: {
+          hide: () => modal.classList.add("hidden")
+        }
+      };
+
+      document.getElementById("didomi-reject").onclick = () => window.Didomi.setUserDisagreeToAll();
+      document.getElementById("didomi-accept").onclick = () => window.Didomi.setUserAgreeToAll();
+
+      // Trigger didomiOnReady queue just like real Didomi SDK
+      window.didomiOnReady = window.didomiOnReady || [];
+      for (const fn of window.didomiOnReady) {
+        try { fn(window.Didomi); } catch {}
+      }
+      window.didomiOnReady.push = (fn) => {
+        try { fn(window.Didomi); } catch {}
+        return window.didomiOnReady.length;
+      };
+    </script>
+  </body>
+</html>

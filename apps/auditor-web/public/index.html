@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditor de Fricción de Cookies UE · EU Consent Passport</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #526071;
+        --border: #dfe4ec;
+        --accent: #133a7c;
+        --accent-soft: #edf2fa;
+        --ok: #0f766e;
+        --ok-soft: #e6f6f4;
+        --warn: #b45309;
+        --warn-soft: #fef3c7;
+        --danger: #be123c;
+        --danger-soft: #ffe4e6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+      .eyebrow {
+        font-size: 12px; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px;
+      }
+      h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -0.025em; line-height: 1.15; }
+      .lead { color: var(--muted); max-width: 680px; margin: 0 0 26px; font-size: 16px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 14px; padding: 22px; margin-bottom: 18px;
+      }
+      .bar { display: flex; gap: 10px; flex-wrap: wrap; }
+      input[type="text"] {
+        flex: 1; min-width: 240px; padding: 12px 14px; border-radius: 10px;
+        border: 1.5px solid var(--border); font-size: 15px;
+      }
+      .btn {
+        padding: 12px 18px; border-radius: 10px; border: 1px solid var(--border);
+        background: var(--surface); font-weight: 600; font-size: 14px; cursor: pointer;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+      .samples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+      .kpi { background: var(--bg); border-radius: 10px; padding: 14px; }
+      .kpi span { font-size: 12px; color: var(--muted); display: block; }
+      .kpi strong { font-size: 22px; }
+      .grade-A { color: var(--ok); }
+      .grade-B { color: var(--accent); }
+      .grade-C { color: var(--warn); }
+      .grade-D { color: var(--danger); }
+      pre {
+        background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px;
+        overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+      }
+      .hidden { display: none; }
+      @media (max-width: 720px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="eyebrow">EU Consent Passport · Herramienta gratuita para webs europeas</div>
+      <h1>¿Cuánto rebote y analítica te cuesta tu banner de cookies?</h1>
+      <p class="lead">
+        Analiza tu sitio en 5 segundos. Detectamos tu CMP actual, el peso que añade al móvil y te
+        generamos la integración exacta (WordPress, GTM o SDK de 1.2 KB) para recibir consentimientos
+        legales en &lt;10 ms sin molestar a tus visitantes.
+      </p>
+
+      <section class="card">
+        <form id="audit-form" class="bar">
+          <input id="url-input" type="text" placeholder="https://tuweb.eu" />
+          <button class="btn btn-primary" type="submit">Auditar web</button>
+        </form>
+        <div class="samples">
+          <span style="font-size: 12.5px; color: var(--muted)">O prueba un ejemplo real:</span>
+          <button class="btn btn-sm" data-sample="wp_ecommerce" type="button">E-commerce WP + Cookiebot</button>
+          <button class="btn btn-sm" data-sample="eu_publisher" type="button">Periódico UE + Didomi</button>
+          <button class="btn btn-sm" data-sample="passport_ready" type="button">SaaS con Pasaporte UE</button>
+        </div>
+        <div id="err-box" style="color: var(--danger); font-size: 13px; margin-top: 10px"></div>
+      </section>
+
+      <section id="result-card" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <div>
+            <div style="font-size: 12px; color: var(--muted)">Informe de fricción de cookies</div>
+            <h2 id="res-site" style="margin: 2px 0 0; font-size: 22px"></h2>
+          </div>
+          <span id="res-rec" style="padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12.5px"></span>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi">
+            <span>Nota de fricción</span>
+            <strong id="kpi-grade"></strong>
+          </div>
+          <div class="kpi">
+            <span>Peso CMP estimado</span>
+            <strong id="kpi-weight"></strong>
+          </div>
+          <div class="kpi">
+            <span>Analítica recuperable</span>
+            <strong id="kpi-recovery"></strong>
+          </div>
+          <div class="kpi">
+            <span>CMP detectado</span>
+            <strong id="kpi-cmp" style="font-size: 15px"></strong>
+          </div>
+        </div>
+
+        <h3 style="font-size: 15px; margin: 16px 0 8px">Plan de integración recomendado (0 € open-source)</h3>
+        <pre id="res-snippet"></pre>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("audit-form");
+      const urlInput = document.getElementById("url-input");
+      const errBox = document.getElementById("err-box");
+      const resultCard = document.getElementById("result-card");
+
+      const REC_LABELS = {
+        wp_plugin: "Recomendado: Plugin WordPress (8 KB)",
+        gtm_template: "Recomendado: Plantilla Google Tag Manager",
+        sdk_script: "Recomendado: SDK Nativo (1.2 KB gzip)",
+        already_ready: "✓ Ya compatible con EU Consent Passport"
+      };
+
+      async function runAudit(payload) {
+        errBox.textContent = "Analizando…";
+        try {
+          const r = await fetch("/api/audit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await r.json();
+          if (!data.ok) {
+            errBox.textContent = data.error || "Error al auditar";
+            return;
+          }
+          errBox.textContent = "";
+          const rep = data.report;
+          resultCard.classList.remove("hidden");
+          document.getElementById("res-site").textContent = rep.siteId;
+          document.getElementById("res-rec").textContent = REC_LABELS[rep.recommendedIntegration];
+          const g = document.getElementById("kpi-grade");
+          g.textContent = rep.frictionGrade;
+          g.className = "grade-" + rep.frictionGrade;
+          document.getElementById("kpi-weight").textContent = rep.estimatedCmpWeightKb + " KB";
+          document.getElementById("kpi-recovery").textContent = "+" + rep.estimatedAnalyticsRecoveryPct + "%";
+          document.getElementById("kpi-cmp").textContent =
+            rep.detectedCmps.length > 0 ? rep.detectedCmps.map((c) => c.name).join(", ") : "Ninguno / Propio";
+          document.getElementById("res-snippet").textContent = rep.snippet;
+        } catch {
+          errBox.textContent = "No se pudo conectar con el servidor del auditor.";
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runAudit({ url: urlInput.value });
+      });
+
+      document.querySelectorAll("[data-sample]").forEach((btn) => {
+        btn.addEventListener("click", () => runAudit({ sampleId: btn.dataset.sample }));
+      });
+    </script>
+  </body>
+</html>
