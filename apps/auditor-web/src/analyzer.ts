@@ -56,13 +56,13 @@ const CMP_SIGNATURES: CmpSignature[] = [
     name: "Sourcepoint",
     pattern: /sp-prod\.net|_sp_queue|sourcepoint/i,
     estimatedWeightKb: 245,
-    programmaticBridgeSupported: false
+    programmaticBridgeSupported: true
   },
   {
     name: "Quantcast / InMobi Choice",
     pattern: /quantcast\.mgr\.consensu\.org|inmobi\.com\/choice/i,
     estimatedWeightKb: 165,
-    programmaticBridgeSupported: false
+    programmaticBridgeSupported: true
   },
   {
     name: "Google Funding Choices",
@@ -74,13 +74,25 @@ const CMP_SIGNATURES: CmpSignature[] = [
     name: "iubenda",
     pattern: /cdn\.iubenda\.com|_iub\.csConfiguration/i,
     estimatedWeightKb: 140,
-    programmaticBridgeSupported: false
+    programmaticBridgeSupported: true
   },
   {
     name: "Complianz",
     pattern: /complianz-gdpr|cmplz_/i,
     estimatedWeightKb: 75,
-    programmaticBridgeSupported: false
+    programmaticBridgeSupported: true
+  },
+  {
+    name: "Borlabs Cookie",
+    pattern: /borlabs-cookie|BorlabsCookie/i,
+    estimatedWeightKb: 85,
+    programmaticBridgeSupported: true
+  },
+  {
+    name: "Axeptio",
+    pattern: /static\.axept\.io|axeptioSDK|_axcb/i,
+    estimatedWeightKb: 120,
+    programmaticBridgeSupported: true
   }
 ];
 

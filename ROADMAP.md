@@ -1,8 +1,8 @@
 # ROADMAP — EU Consent Passport (`eu-consent-passport/1.0`)
 
-- **Última actualización**: `2026-12-19`
-- **Modelo de negocio**: Open-Core B2B (**Estándar + Extensión + SDK + GTM + WordPress gratis** → **Passport Cloud** SaaS UE para bóveda auditable RGPD Art. 7.1, analítica de ROI y banner *fallback* ultraligero + subvenciones europeas **NLnet / NGI0 Core**).
-- **Verificación base**: `pnpm build && pnpm typecheck && pnpm test` (`21/21` tests verdes, SDK `1.2 KB` gzip, plugin WP `8.1 KB`, Android `.xpi`/`.zip` `28 KB`).
+- **Última actualización**: `2026-12-29`
+- **Modelo de negocio**: Open-Core B2B (**Estándar + Extensión + SDK + GTM + WordPress gratis** → **Passport Cloud** SaaS UE para bóveda auditable RGPD Art. 7.1, analítica de ROI y banner *fallback* ultraligero + **Auditor de Fricción de Cookies `x402` MCP/API** para agencias CRO/SEO + subvenciones europeas **NLnet / NGI0 Core**).
+- **Verificación base**: `pnpm build && pnpm typecheck && pnpm test` (`29/29` tests verdes, SDK `1.35 KB` gzip, plugin WP `8.1 KB`, Android `.xpi`/`.zip` `28 KB`, Worker Passport Cloud `18.25 KB` gzip, `7/7` QA E2E sobre `wrangler dev`).
 
 ---
 
@@ -28,10 +28,13 @@
 
 ## Próximos hitos autónomos (mantenimiento en Daily Venture Studio)
 
-- [ ] **Fase 4 — `Passport Cloud` Audit Vault (Cloudflare Worker + D1/KV) & Ampliación CMPs**:
-  - Construir `apps/passport-cloud` (Cloudflare Worker ligero con endpoint `POST /v1/receipts`, verificación y exportación CSV/JSON auditable para AEPD/CNIL, panel de métricas de conversión/analítica recuperada y soporte de *rate limiting*).
-  - Añadir adaptadores programáticos para más CMPs europeos prioritarios: **Sourcepoint**, **Quantcast/InMobi Choice**, **iubenda**, **Complianz**, **Borlabs** y **Axeptio**.
-  - Añadir un endpoint MCP/API para el **Auditor de Fricción de Cookies** (posible sinergia `x402` para agencias SEO/CRO que auditan cientos de dominios).
+- [x] **Fase 4 (`2026-12-29`) — `Passport Cloud` Audit Vault (Cloudflare Worker + D1) + `x402` Auditor MCP & Ampliación CMPs**:
+  - Construido `apps/passport-cloud` (Cloudflare Worker Pure TS `18.25 KB` gzip, `wrangler.jsonc` con `compatibility_date: 2026-12-29`, `observability.enabled` + `traces`, `ASSETS` y migración D1 `migrations/0001_init.sql`):
+    - **Bóveda Auditable RGPD Art. 7.1 & Art. 7.3**: `POST /v1/receipts` (validación `validateConsentReceipt` + cadena SHA-256 *tamper-evident* por dominio + auth `VAULT_API_KEY` tiempo constante + *rate limiting*), `POST /v1/receipts/:id/revoke`, `GET /v1/receipts`, `GET /v1/metrics` (tasa de captura y *uplift* frente a banner clásico) y `GET /v1/export?format=csv|json` (exportación AEPD/CNIL con `bundleSha256`).
+    - **Auditor de Fricción de Cookies `x402` v2 (REST + Streamable HTTP MCP `/mcp`)**: 5 herramientas MCP (`list_supported_cmps`, `audit_cookie_friction_preview`, `verify_consent_receipt` gratis; `audit_domain_deep` `$0.01` y `audit_domains_batch` `$0.008`/dominio vía `x402` con `X402_MODE=mock` y guardián `X402_ALLOW_MAINNET=false`, plus rail prepago `Bearer x402k_...`), `/.well-known/x402`, `/llms.txt`, protección SSRF + lectura HTML acotada por *stream* y dashboard interactivo sin CDNs (`apps/passport-cloud/public/`).
+  - Ampliado `packages/cmp-adapters` con **4 nuevos adaptadores programáticos sin clics DOM**: **Sourcepoint**, **Quantcast / InMobi Choice**, **Borlabs Cookie** y **Axeptio** (11 CMPs europeos cubiertos).
+  - Añadido `validateConsentReceipt` en `packages/spec` y envío opcional no bloqueante `passportCloud` (`keepalive`) en `packages/sdk` (`1.35 KB` gzip).
+  - Verificado con `pnpm build`, `pnpm typecheck`, `pnpm test` (`29/29`), `wrangler d1 migrations apply DB --local`, `wrangler deploy --dry-run` y `scripts/qa-wrangler-e2e.mjs` (`7/7` checks en `workerd`).
 - [ ] **Fase 5 — Kit de Lanzamiento y Publicación (Stores & Open Standard)**:
   - Preparar assets de publicación (`1280×800`, tiles, ficha ES/EN, política de privacidad pública y justificación de permisos MV3) para **Chrome Web Store**, **Firefox AMO (Desktop + Android)**, **Edge Add-ons**, **WordPress.org** y **GTM Community Gallery**.
   - Preparar borrador de solicitud para subvención europea **NLnet / NGI0 Core** (estándar abierto de consentimiento UE).

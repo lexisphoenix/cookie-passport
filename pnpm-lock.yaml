@@ -52,6 +52,19 @@ importers:
         specifier: workspace:*
         version: link:../extension
 
+  apps/passport-cloud:
+    dependencies:
+      '@eu-consent-passport/spec':
+        specifier: workspace:*
+        version: link:../../packages/spec
+    devDependencies:
+      '@cloudflare/workers-types':
+        specifier: ^4.20250617.0
+        version: 4.20260702.1
+      wrangler:
+        specifier: ^4.176.0
+        version: 4.176.0(@types/node@22.20.8)(vitest@3.2.7(@types/node@22.20.8)(supports-color@10.2.2))
+
   apps/web:
     devDependencies:
       wrangler:
@@ -138,6 +151,9 @@ packages:
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
+
+  '@cloudflare/workers-types@4.20260702.1':
+    resolution: {integrity: sha512-mOhf5TUEB1m2vPrxtqoIGfz0fUC9xyxRDx5gWHy5s+OCo6dcV+g7wI1R7gYCMFohhqF/2y2xeKVwMwCJjfn/WA==}
 
   '@cloudflare/workers-types@5.20261216.1':
     resolution: {integrity: sha512-/mL94z0tfDmCqzcRegW8hJ/O8R8qMXXcTISmmmbWWVg7+t3m9O7s4h9o+NeIES5ZQH1i7C/rx6jg4Z4W5AgATw==}
@@ -1350,6 +1366,8 @@ snapshots:
 
   '@cloudflare/workerd-windows-64@1.20261216.1':
     optional: true
+
+  '@cloudflare/workers-types@4.20260702.1': {}
 
   '@cloudflare/workers-types@5.20261216.1': {}
 
