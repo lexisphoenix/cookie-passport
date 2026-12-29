@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passport Cloud — GDPR Art. 7.1 Audit Vault & x402 Cookie Auditor</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1c3d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f5c84c' stroke-width='2.2' stroke-dasharray='3 3'/%3E%3Cpath d='M12 16.5l2.7 2.7 5.6-6' fill='none' stroke='%232dd4bf' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">EU</div>
+          <div>
+            <h1>Passport Cloud</h1>
+            <p class="subtitle">eu-consent-passport/1.0 · Audit Vault (GDPR Art. 7.1) &amp; x402 MCP</p>
+          </div>
+        </div>
+        <div class="status-pills" id="statusPills">
+          <span class="pill" id="pillMode">x402: loading...</span>
+          <span class="pill" id="pillStorage">Vault: loading...</span>
+          <span class="pill pill-accent" id="pillCmps">11 EU CMPs</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="tabs" role="tablist" aria-label="Passport Cloud workspace">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="vault">
+          1. Audit Vault (GDPR Art. 7.1)
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="auditor">
+          2. x402 Cookie Friction Auditor
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="mcp">
+          3. MCP &amp; Agent API
+        </button>
+      </nav>
+
+      <!-- TAB 1: AUDIT VAULT -->
+      <section class="panel active" id="panel-vault">
+        <div class="panel-header">
+          <div>
+            <h2>Consent Receipt Vault &amp; Analytics Recovery</h2>
+            <p class="muted">
+              Tamper-evident SHA-256 hash chain per domain. Ready for AEPD, CNIL &amp; EDPB audits.
+            </p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnSimulateReceipt">+ Simulate Receipt</button>
+            <button class="btn" id="btnExportCsv">Export CSV (AEPD/CNIL)</button>
+            <button class="btn" id="btnExportJson">Export JSON Proof Bundle</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi">
+            <span class="kpi-label">Total Receipts</span>
+            <strong class="kpi-value" id="kpiTotal">0</strong>
+            <span class="kpi-sub" id="kpiStates">0 active · 0 revoked</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi-label">Analytics Capture</span>
+            <strong class="kpi-value" id="kpiCapture">0%</strong>
+            <span class="kpi-sub" id="kpiUplift">vs 48% EU banner baseline</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi-label">First-Party + Granted</span>
+            <strong class="kpi-value" id="kpiAnalyticsBreakdown">0 / 0</strong>
+            <span class="kpi-sub">Granted / 1P-only</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi-label">Avg. 3P Vendors</span>
+            <strong class="kpi-value" id="kpiVendors">0</strong>
+            <span class="kpi-sub">Across recorded negotiations</span>
+          </article>
+        </div>
+
+        <div class="toolbar">
+          <input
+            type="text"
+            id="filterSite"
+            placeholder="Filter by domain (e.g. artesania-mediterranea.es)"
+            aria-label="Filter by domain"
+          />
+          <select id="filterStatus" aria-label="Filter by receipt status">
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="revoked">Revoked (Art. 7.3)</option>
+            <option value="expired">Expired</option>
+          </select>
+          <button class="btn" id="btnRefreshVault">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Receipt ID</th>
+                <th>Domain</th>
+                <th>Pattern</th>
+                <th>Analytics / Mktg</th>
+                <th>Source / CMP</th>
+                <th>SHA-256 Proof</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="receiptsBody">
+              <tr>
+                <td colspan="8" class="empty">
+                  No receipts stored yet. Click "+ Simulate Receipt" to test GDPR Art. 7.1 chaining.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: x402 AUDITOR -->
+      <section class="panel" id="panel-auditor">
+        <div class="panel-header">
+          <div>
+            <h2>x402 Pay-per-Call EU Cookie Friction Auditor</h2>
+            <p class="muted">
+              Deterministic CMP script weight, Consent-or-Pay detection &amp; EDPB dark-pattern audit ($0.01 USDC via HTTP 402).
+            </p>
+          </div>
+        </div>
+
+        <div class="auditor-controls">
+          <div class="field">
+            <label for="auditSample">Deterministic EU Sample (zero external network)</label>
+            <select id="auditSample">
+              <option value="eu_publisher_paywall">Diario Europeo + Sourcepoint + Consent-or-Pay</option>
+              <option value="wp_cookiebot">E-commerce WordPress + Cookiebot + GTM</option>
+              <option value="dach_borlabs">Tienda DACH WordPress + Borlabs Cookie</option>
+              <option value="fr_axeptio">Boutique FR + Axeptio + Consent Mode v2</option>
+              <option value="passport_ready">SaaS Europeo con EU Consent Passport</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="auditUrl">Or Public EU URL (SSRF-protected live scan)</label>
+            <input type="url" id="auditUrl" placeholder="https://example.eu" />
+          </div>
+          <div class="actions">
+            <button class="btn" id="btnAuditPreview">Free Preview ($0.00)</button>
+            <button class="btn btn-primary" id="btnAuditDeepX402">Run Deep Audit ($0.01 x402)</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h3>Audit Report</h3>
+            <div id="auditResult" class="muted">
+              Run a Free Preview or Deep x402 Audit to inspect CMP weight, dark patterns and recovery snippet.
+            </div>
+          </div>
+          <div class="card">
+            <h3>Live x402 Payment Trace</h3>
+            <pre id="x402Trace" class="code-box">Waiting for request...</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MCP & AGENT API -->
+      <section class="panel" id="panel-mcp">
+        <div class="panel-header">
+          <div>
+            <h2>MCP Streamable HTTP &amp; Discovery</h2>
+            <p class="muted">
+              Connect Claude Desktop, Cursor, or autonomous CRO/SEO agents directly to <code>/mcp</code>.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="/.well-known/x402" target="_blank" rel="noopener">/.well-known/x402</a>
+            <a class="btn" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+            <button class="btn btn-primary" id="btnTestMcp">Test MCP tools/list</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h3>Client Configuration</h3>
+            <pre id="mcpConfigBox" class="code-box"></pre>
+          </div>
+          <div class="card">
+            <h3>MCP Live Response</h3>
+            <pre id="mcpOutputBox" class="code-box">Click "Test MCP tools/list" to query POST /mcp.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

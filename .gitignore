@@ -5,6 +5,7 @@ apps/ios-safari/Resources/WebExtension/
 apps/ios-safari/.build/
 apps/ios-safari/EUConsentPassport.xcodeproj/
 **/.cloudflare/
+**/.wrangler/
 apps/web/generated-assets.mjs
 .DS_Store
 *.log

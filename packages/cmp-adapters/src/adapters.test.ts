@@ -140,4 +140,57 @@ describe("@eu-consent-passport/cmp-adapters", () => {
     expect(cmplz_set_consent).toHaveBeenCalledWith("statistics", "allow");
     expect(cmplz_set_consent).toHaveBeenCalledWith("marketing", "deny");
   });
+
+  it("resolves Sourcepoint, Quantcast/InMobi Choice, Borlabs Cookie, and Axeptio via official APIs", async () => {
+    const postCustomConsent = vi.fn();
+    const spRes = await runCmpBridgeOnce(
+      {
+        location: { hostname: "verlag.de", origin: "https://verlag.de" },
+        _sp_: { gdpr: { postCustomConsent } }
+      } as unknown as Window,
+      async (decl, cmpName) => evaluateDeclaration(PASSPORT_PRESETS.balanced, decl, { cmpName })
+    );
+    expect(spRes?.cmpName).toBe("Sourcepoint");
+    expect(spRes?.applied).toBe(true);
+    expect(postCustomConsent).toHaveBeenCalledTimes(1);
+
+    const qcSetConsent = vi.fn();
+    const qcRes = await runCmpBridgeOnce(
+      {
+        location: { hostname: "portal.eu", origin: "https://portal.eu" },
+        __qcCmp: { setConsent: qcSetConsent }
+      } as unknown as Window,
+      async (decl, cmpName) => evaluateDeclaration(PASSPORT_PRESETS.balanced, decl, { cmpName })
+    );
+    expect(qcRes?.cmpName).toBe("Quantcast / InMobi Choice");
+    expect(qcRes?.applied).toBe(true);
+    expect(qcSetConsent).toHaveBeenCalledTimes(1);
+
+    const borlabsSet = vi.fn();
+    const borlabsRes = await runCmpBridgeOnce(
+      {
+        location: { hostname: "shop.de", origin: "https://shop.de" },
+        BorlabsCookie: { setConsent: borlabsSet, hideDialog: vi.fn() }
+      } as unknown as Window,
+      async (decl, cmpName) => evaluateDeclaration(PASSPORT_PRESETS.balanced, decl, { cmpName })
+    );
+    expect(borlabsRes?.cmpName).toBe("Borlabs Cookie");
+    expect(borlabsRes?.applied).toBe(true);
+    expect(borlabsSet).toHaveBeenCalledWith("statistics", true);
+    expect(borlabsSet).toHaveBeenCalledWith("marketing", false);
+
+    const axeptioChoices = vi.fn();
+    const axRes = await runCmpBridgeOnce(
+      {
+        location: { hostname: "boutique.fr", origin: "https://boutique.fr" },
+        axeptioSDK: { setChoices: axeptioChoices, complete: vi.fn() }
+      } as unknown as Window,
+      async (decl, cmpName) => evaluateDeclaration(PASSPORT_PRESETS.balanced, decl, { cmpName })
+    );
+    expect(axRes?.cmpName).toBe("Axeptio");
+    expect(axRes?.applied).toBe(true);
+    expect(axeptioChoices).toHaveBeenCalledWith(
+      expect.objectContaining({ essential: true, analytics: true, marketing: false })
+    );
+  });
 });

@@ -18,6 +18,11 @@ export interface InitPassportOptions {
   detectTimeoutMs?: number;
   /** Automatically dispatch Google Consent Mode v2 update via gtag/dataLayer (default: true) */
   autoGoogleConsentMode?: boolean;
+  /** Optional Passport Cloud Audit Vault endpoint for GDPR Art. 7.1 archival (non-blocking) */
+  passportCloud?: {
+    endpoint: string;
+    apiKey?: string;
+  };
   onConsentResolved?: (response: ConsentResponse) => void;
   onFallbackToBanner?: (reason: "no_agent" | "not_configured" | "invalid_declaration") => void;
   onConsentRevoked?: (detail: { siteId: string; timestamp: string }) => void;
@@ -124,6 +129,19 @@ export async function initConsentPassport(options: InitPassportOptions): Promise
   if (response.status === "resolved") {
     if ((options.autoGoogleConsentMode ?? true) && response.googleConsentModeV2) {
       applyGoogleConsentModeV2(response.googleConsentModeV2);
+    }
+    if (options.passportCloud?.endpoint && response.receipt && typeof fetch === "function") {
+      const url = options.passportCloud.endpoint.replace(/\/$/, "") + "/v1/receipts";
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (options.passportCloud.apiKey) {
+        headers["Authorization"] = `Bearer ${options.passportCloud.apiKey}`;
+      }
+      fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(response.receipt),
+        keepalive: true
+      }).catch(() => {});
     }
     options.onConsentResolved?.(response);
     return {

@@ -3,7 +3,11 @@ import { didomiAdapter } from "./adapters/didomi.js";
 import { oneTrustAdapter } from "./adapters/onetrust.js";
 import { cookiebotAdapter } from "./adapters/cookiebot.js";
 import { usercentricsAdapter } from "./adapters/usercentrics.js";
+import { sourcepointAdapter } from "./adapters/sourcepoint.js";
+import { quantcastChoiceAdapter } from "./adapters/quantcast.js";
 import { complianzAdapter } from "./adapters/complianz.js";
+import { borlabsAdapter } from "./adapters/borlabs.js";
+import { axeptioAdapter } from "./adapters/axeptio.js";
 import { iubendaAdapter } from "./adapters/iubenda.js";
 import { googleConsentModeAdapter } from "./adapters/google-fc.js";
 
@@ -12,7 +16,11 @@ export const PRIMARY_CMP_ADAPTERS: CmpAdapter[] = [
   oneTrustAdapter,
   cookiebotAdapter,
   usercentricsAdapter,
+  sourcepointAdapter,
+  quantcastChoiceAdapter,
   complianzAdapter,
+  borlabsAdapter,
+  axeptioAdapter,
   iubendaAdapter
 ];
 
@@ -73,7 +81,11 @@ export {
   oneTrustAdapter,
   cookiebotAdapter,
   usercentricsAdapter,
+  sourcepointAdapter,
+  quantcastChoiceAdapter,
   complianzAdapter,
+  borlabsAdapter,
+  axeptioAdapter,
   iubendaAdapter,
   googleConsentModeAdapter
 };
